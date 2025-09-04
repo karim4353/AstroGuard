@@ -1,0 +1,32 @@
+# Ignore build artifacts
+*.o
+*.a
+*.elf
+*.bin
+*.hex
+build/
+
+# Ignore IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore temporary files
+*.tmp
+*.bak
+*.log
+
+# Ignore Python-related files (for ML development in later sprints)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore environment-specific files
+.env
+*.env
+
+# Ignore OS-specific files
+.DS_Store
+Thumbs.db

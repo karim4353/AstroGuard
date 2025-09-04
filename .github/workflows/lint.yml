@@ -1,0 +1,30 @@
+# Code linting and formatting 
+# name: Lint and Format Code
+
+# on:
+#   push:
+#     branches: [ main ]
+#   pull_request:
+#     branches: [ main ]
+
+# jobs:
+#   lint:
+#     runs-on: ubuntu-latest
+
+#     steps:
+#     - uses: actions/checkout@v3
+
+#     - name: Install clang-format
+#       run: sudo apt-get install -y clang-format
+
+#     - name: Run clang-format
+#       run: |
+#         find firmware/ -name "*.c" -o -name "*.h" | xargs clang-format -i --style=Google
+#         git diff --exit-code || { echo "Formatting changes detected. Please apply clang-format."; exit 1; }
+
+#     - name: Install cpplint
+#       run: pip install cpplint
+
+#     - name: Run cpplint
+#       run: |
+#         find firmware/ -name "*.c" -o -name "*.h" | xargs cpplint --filter=-legal/copyright,-build/include_subdir

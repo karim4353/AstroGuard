@@ -1,0 +1,38 @@
+# Placeholder for navigation_dynamics.slx
+
+This file is a binary Simulink model file (.slx) for simulating navigation dynamics with environmental factors for AstroGuard. It cannot be represented as text due to its proprietary binary format. Below are instructions for creating the Simulink model using MATLAB/Simulink:
+
+## Steps to Create navigation_dynamics.slx
+1. **Open MATLAB/Simulink**:
+   - Ensure MATLAB with Simulink, Aerospace Toolbox, and Control System Toolbox is installed.
+   - Start a new Simulink model: `simulink`
+
+2. **Model Components**:
+   - **Input Blocks**:
+     - Add a `Constant` block for target position (e.g., [100, 100, 100]).
+     - Add a `MATLAB Function` block to input current navigation state from `nav_state_t`.
+     - Add a `MATLAB Function` block to input context data (space_weather_factor, debris_risk) from `context_data_t`.
+   - **Navigation Dynamics**:
+     - Use an `Aerospace Blockset` or custom `Integrator` blocks to model position and velocity dynamics based on control inputs and environmental disturbances.
+     - Add disturbance models: Use `Random Source` or `Signal Generator` for space weather effects (e.g., adding noise to velocity).
+     - Add a `Switch` block to adjust trajectory gains based on context data (e.g., reduce kp if space_weather_factor > 0.5 or debris_risk > 0.3).
+   - **Trajectory Planning**:
+     - Implement proportional control logic in a `MATLAB Function` block, incorporating context-aware adjustments as in `firmware/src/navigation/trajectory.c`.
+   - **Output**:
+     - Add a `Scope` block to visualize position, velocity, and control outputs over time.
+     - Add an `Outport` block for final navigation state and control outputs.
+   - **Environmental Factors**:
+     - Use `Gain` blocks to scale disturbances based on context inputs (e.g., multiply acceleration noise by space_weather_factor).
+
+3. **Simulation Settings**:
+   - Set simulation time to 60 seconds.
+   - Use a fixed-step solver with a step size of 0.1s (matching firmware dt).
+   - Enable data logging for position and control outputs.
+
+4. **Save Model**:
+   - Save the model as `simulation/models/navigation_dynamics.slx`.
+
+## Notes
+- The model simulates spacecraft navigation dynamics, including context-aware trajectory adjustments for space weather and debris risks.
+- Use Simulink's Embedded Coder to generate C code for potential integration or validation against `firmware/src/navigation/trajectory.c`.
+- Test scenarios: Run with varying context values to observe gain reductions and trajectory stability.
